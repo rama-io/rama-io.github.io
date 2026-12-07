@@ -78,7 +78,7 @@ h1 {
 }
 
 h2 {
-	font-size: 4rem;
+	font-size: 5rem;
 	text-align: center;
 	margin: 0;
 	color: var(--accent-color);
@@ -132,7 +132,7 @@ nn-dropdown {
 	align-items: center;
 }
 
-.search-bar {
+/* .search-bar {
 	--nn-input-color: light-dark(#eee, #3d3d60);
 	--nn-input-text-color: light-dark(#333, #eee);
 
@@ -174,11 +174,11 @@ nn-dropdown {
 		background-color: var(--nn-input-color);
 		box-shadow: 0 3px 0 var(--nn-input-color-active);
 	}
-}
+} */
 
-[data-tooltip]:after {
+/* [data-tooltip]:after {
 	text-transform: uppercase;
-}
+} */
 
 .btn,
 .btn-link {
@@ -204,7 +204,7 @@ nn-dropdown {
 	}
 }
 
-.btn {
+/* .btn {
 	color: #222;
 	background-color: rgb(66, 201, 160);
 	box-shadow: 0 3px 0 rgb(11, 167, 133);
@@ -223,17 +223,17 @@ nn-dropdown {
 	&:hover {
 		background-color: rgb(109, 111, 230);
 	}
-}
+} */
 
 header {
-	background: #9489d5;
+	background: var(--base-color);;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	height: min(70svh, 700px);
 	width: 100%;
 	flex-direction: column;
-	color: #e9e4fc;
+	color: var(--h1-color);
 	padding: 1rem;
 
 	h1 + p {
@@ -242,33 +242,39 @@ header {
 }
 
 .sky {
-	background-color: #9489d5;
+	background-color: var(--base-color);
 	font-size: 0;
 
+	svg {
+		width: 100%;
+		margin-bottom: -1px;
+		.clouds-1 {
+			fill: var(--background-color);
+		}
+		.clouds-2 {
+			fill: var(--background-color-2);
+		}
+	}
+
 	&.purple {
-		background-color: #e9e4fc;
+		background-color: var(--background-color);
 		svg {
 			scale: -1 1;
 		}
 		+ section {
-			background-color: #d5ccf9;
+			background-color: var(--background-color-2);
 
 			h2 {
-				color: #6c35a0;
+				color: var(--accent-color-2);
 			}
 		}
 	}
 
 	&.white {
-		background-color: #d5ccf9;
+		background-color: var(--background-color-2);
 		+ section {
-			background-color: #e9e4fc;
+			background-color: var(--background-color);
 		}
-	}
-
-	svg {
-		width: 100%;
-		margin-bottom: -1px;
 	}
 }
 
@@ -304,7 +310,7 @@ section.content {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	padding: 10rem 1rem;
+	padding: 10rem 0;
 
 	.gallery {
 		list-style: none;
