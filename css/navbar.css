@@ -51,7 +51,7 @@ nav {
 	flex-direction: column;
 }
 
-@media (max-width: 992px) {
+/* @media (max-width: 992px) {
 	.nav-controls {
 		gap: 1rem;
 	}
@@ -102,4 +102,4 @@ nav {
 			}
 		}
 	}
-}
+} */
