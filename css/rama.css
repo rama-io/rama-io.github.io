@@ -55,7 +55,7 @@ h2 {
 
 .btn {
 	--nn-btn-color: #9848d5;
-	--nn-btn-text-color: var(--background-color);
+	--nn-btn-text-color: #eee;
 
 	padding: 0.5rem;
 	font-size: 9pt;
