@@ -9,15 +9,15 @@ nav {
 }
 
 aside.side-nav {
-	z-index: 1;
-}
-
-aside.texture {
 	z-index: 2;
 }
 
+aside.texture {
+	z-index: 3;
+}
+
 aside.loader {
-	z-index: 9;
+	z-index: 4;
 }
 
 /* z-order : end */
@@ -173,8 +173,7 @@ aside.texture {
 	inset: 0;
 	position: absolute;
 	pointer-events: none;
-	z-index: 10;
-	background: url(../img/paper.jxl) 50% center repeat;
+	background: url(../img/paper.jxl) center center repeat;
 }
 
 nav {
