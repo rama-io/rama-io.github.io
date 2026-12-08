@@ -323,8 +323,7 @@ footer {
 		}
 
 		img {
-			border-radius: 3px;
-			corner-shape: notch;
+			border-radius: 50%;
 			transition: transform 400ms ease-out;
 			width: 45px;
 			border: 1px solid #5e606b;
