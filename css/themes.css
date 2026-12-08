@@ -1,0 +1,51 @@
+:root {
+	color-scheme: dark;
+	--base-color: #89d5ab;
+	--h1-color: #2a4262;
+	--em-color: #0fa755;
+	--footer-color: #b2c9e0;
+	--background-color: #e4edfc;
+	--background-color-2: #cce3f9;
+	--nav-accent-color: #89d5ab;
+	--accent-color: #c056c4;
+	--accent-color-2: #2865b5;
+	--foreground-color: #070a18;
+
+	body {
+		&.theme-1 {
+			--base-color: #dc8a8a;
+			--h1-color: #622a36;
+			--em-color: #a70f26;
+			--footer-color: #dfb1b4;
+			--background-color: #fdd7cb;
+			--background-color-2: #f1c3c6;
+		}
+
+		&.theme-2 {
+			--base-color: #b5a591;
+			--h1-color: #623f2a;
+			--em-color: #a74d0f;
+			--footer-color: #d3c0b9;
+			--background-color: #fcf1e4;
+			--background-color-2: #e4d2ca;
+		}
+
+		&.theme-3 {
+			--base-color: #b1a0d9;
+			--h1-color: #432a62;
+			--em-color: #c14c9c;
+			--footer-color: #b9add6;
+			--background-color: #eae4fc;
+			--background-color-2: #cfc1f0;
+		}
+
+		&.theme-4 {
+			--base-color: #38457d;
+			--h1-color: #93a3ee;
+			--em-color: #4c71c1;
+			--footer-color: #a9b7d5;
+			--background-color: #e4e6fc;
+			--background-color-2: #c1d0f0;
+		}
+	}
+}

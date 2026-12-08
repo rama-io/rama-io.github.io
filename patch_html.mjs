@@ -71,10 +71,6 @@ function patchChangelog(html, versions) {
 	)
 }
 
-// ---------------------------------------------------------------------------
-// Public API — called by build.mjs with pre-fetched releases
-// ---------------------------------------------------------------------------
-
 export async function patchAllHtml(rootDir, repos, releases) {
 	for (const page of PAGES) {
 		const filePath = resolve(rootDir, page.file)
