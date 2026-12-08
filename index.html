@@ -106,17 +106,13 @@
 			property="og:image:height"
 			content="630"
 		/>
-		<script
-			type="module"
-			src="./js/head.js"
-		></script>
 		<link
 			rel="stylesheet"
 			href="./css/rama.css"
 		/>
 	</head>
 
-	<body class="theme-1">
+	<body>
 		<aside class="texture"></aside>
 
 		<nav>
@@ -222,26 +218,24 @@
 			</div>
 
 			<section class="intro">
-				<div class="container">
-					<p>
-						<em>Privacy</em>, <em>minimalism</em>, <em>efficiency</em>,
-						<em>accessibility</em>, and <em>longevity</em>. Less code, fewer
-						resources, wider compatibility, and software that respects both your
-						device and your time.
-					</p>
-					<p>
-						We also believe older devices deserve support. That's why we work to
-						maintain compatibility with Android versions as far back as
-						<em>Android 5.0</em>
-					</p>
+				<p>
+					<em>Privacy</em>, <em>minimalism</em>, <em>efficiency</em>,
+					<em>accessibility</em>, and <em>longevity</em>. Less code, fewer
+					resources, wider compatibility, and software that respects both your
+					device and your time.
+				</p>
+				<p>
+					We also believe older devices deserve support. That's why we work to
+					maintain compatibility with Android versions as far back as
+					<em>Android 5.0</em>
+				</p>
 
-					<a
-						class="btn"
-						href="https://youtu.be/u0R5YNajFHY"
-						target="_blank"
-						>Watch the Showcase</a
-					>
-				</div>
+				<a
+					class="btn"
+					href="https://youtu.be/u0R5YNajFHY"
+					target="_blank"
+					>Watch the Showcase</a
+				>
 			</section>
 
 			<div class="sky purple">
@@ -634,7 +628,7 @@
 				<ul class="avatars contributors">
 					<li>
 						<a
-							href="https://github.com/pomboverso"
+							href="https://pomboverso.github.io"
 							target="_blank"
 						>
 							<img
@@ -797,5 +791,12 @@
 				</ul>
 			</footer>
 		</main>
+
+		<script>
+			const themes = [0, 1, 2, 3, 4]
+			const randomTheme = `theme-${themes[Math.floor(Math.random() * themes.length)]}`
+
+			document.body.classList.add(randomTheme)
+		</script>
 	</body>
 </html>
