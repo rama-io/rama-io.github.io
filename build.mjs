@@ -2,7 +2,6 @@ import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { REPOS, DEV, getLatestRelease } from './scripts/github.mjs'
 import { generateBadges } from './scripts/gen_badge.mjs'
-import { patchAllHtml } from './patch_html.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -39,9 +38,6 @@ async function main() {
 
 	console.log('\n Generating badges…\n')
 	await generateBadges(REPOS, releases)
-
-	console.log('\n Patching HTML…\n')
-	await patchAllHtml(__dirname, REPOS, releases)
 
 	console.log('\n Done\n')
 }
