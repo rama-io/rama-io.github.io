@@ -113,6 +113,45 @@
 	</head>
 
 	<body>
+		<script>
+			const themes = [0, 1, 2, 3, 4]
+			const randomTheme = `theme-${themes[Math.floor(Math.random() * themes.length)]}`
+
+			document.body.classList.add(randomTheme)
+		</script>
+		<aside
+			class="loader"
+			role="status"
+			aria-label="Loading"
+		>
+			<span></span>
+			<span></span>
+			<span></span>
+		</aside>
+		<noscript>
+			<style>
+				aside.loader {
+					display: none;
+				}
+			</style>
+		</noscript>
+		<script>
+			{
+				const loader = document.querySelector('aside.loader')
+
+				const uncover = () => {
+					if (loader.classList.contains('done')) return
+					loader.classList.add('done')
+				}
+
+				window.addEventListener('load', () => {
+					document.fonts.load("1em 'Jersey 25'").then(uncover, uncover)
+				})
+
+				setTimeout(uncover, 8000)
+			}
+		</script>
+
 		<aside class="texture"></aside>
 
 		<nav>
@@ -176,6 +215,78 @@
 				</li>
 			</ul>
 		</nav>
+
+		<aside
+			class="side-nav"
+			aria-label="Section navigation"
+		>
+			<ul>
+				<li>
+					<a
+						target="_self"
+						href="#top"
+						title="Top"
+						aria-label="Top"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#fikret"
+						title="Fikret"
+						aria-label="Fikret"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#mako"
+						title="Mako"
+						aria-label="Mako"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#txori"
+						title="Txori"
+						aria-label="Txori"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#tui"
+						title="Tui"
+						aria-label="Tui"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#okapi"
+						title="Okapi"
+						aria-label="Okapi"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#kedi"
+						title="Kedi"
+						aria-label="Kedi"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#suri"
+						title="Suri"
+						aria-label="Suri"
+					></a>
+				</li>
+			</ul>
+		</aside>
 
 		<main>
 			<header>
@@ -899,10 +1010,33 @@
 		</main>
 
 		<script>
-			const themes = [0, 1, 2, 3, 4]
-			const randomTheme = `theme-${themes[Math.floor(Math.random() * themes.length)]}`
+			{
+				const sideNav = document.querySelector('aside.side-nav')
+				const links = [...sideNav.querySelectorAll('a')]
+				const sections = document.querySelectorAll('section.content')
 
-			document.body.classList.add(randomTheme)
+				new IntersectionObserver(([entry]) => {
+					sideNav.classList.toggle('visible', !entry.isIntersecting)
+				}).observe(document.querySelector('body > nav'))
+
+				const highlight = () => {
+					let current = 'top'
+					sections.forEach(section => {
+						if (section.getBoundingClientRect().top <= window.innerHeight / 2)
+							current = section.id
+					})
+					links.forEach(link => {
+						const active = link.hash === `#${current}`
+						link.classList.toggle('active', active)
+						if (active) link.setAttribute('aria-current', 'location')
+						else link.removeAttribute('aria-current')
+					})
+				}
+
+				window.addEventListener('scroll', highlight, { passive: true })
+				window.addEventListener('resize', highlight)
+				highlight()
+			}
 		</script>
 	</body>
 </html>
