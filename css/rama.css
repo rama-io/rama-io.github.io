@@ -5,11 +5,11 @@
 /* z-order : begin */
 
 nav {
-    z-index: 1;
+	z-index: 1;
 }
 
 aside.texture {
-    z-index: 2;
+	z-index: 2;
 }
 
 /* z-order : end */
@@ -97,6 +97,24 @@ h2 {
 		background-color: var(--nn-btn-color-active);
 		box-shadow: 0 3px 0 var(--nn-btn-color-active-shadow);
 		cursor: pointer;
+	}
+
+	&.secondary {
+		--nn-btn-color: #3b57a0;
+	}
+}
+
+.cta {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+	justify-content: center;
+	width: 100%;
+	padding: 0 1rem;
+	max-width: 370px;
+
+	a {
+		flex-grow: 1;
 	}
 }
 
@@ -204,13 +222,13 @@ header {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 630px;
+	height: 80svh;
 	width: 100%;
 	flex-direction: column;
 	color: var(--h1-color);
 	padding: 1rem;
 
-	h1 + p {
+	p {
 		font-size: 1.5rem;
 	}
 }
@@ -311,5 +329,28 @@ footer {
 			width: 45px;
 			border: 1px solid #5e606b;
 		}
+	}
+}
+
+@media (max-width: 992px) {
+	nav {
+		display: none;
+	}
+
+	header {
+		h1 {
+			font-size: 7rem;
+		}
+		p {
+			font-size: 1rem;
+		}
+	}
+
+	section.intro {
+		font-size: 1rem;
+	}
+
+	h2 {
+		font-size: 3rem;
 	}
 }
