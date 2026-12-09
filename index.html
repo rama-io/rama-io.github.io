@@ -218,74 +218,18 @@
 
 		<aside
 			class="side-nav"
-			aria-label="Section navigation"
+			aria-hidden="true"
 		>
-			<ul>
-				<li>
-					<a
-						target="_self"
-						href="#top"
-						title="Top"
-						aria-label="Top"
-					></a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#fikret"
-						title="Fikret"
-						aria-label="Fikret"
-					></a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#mako"
-						title="Mako"
-						aria-label="Mako"
-					></a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#txori"
-						title="Txori"
-						aria-label="Txori"
-					></a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#tui"
-						title="Tui"
-						aria-label="Tui"
-					></a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#okapi"
-						title="Okapi"
-						aria-label="Okapi"
-					></a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#kedi"
-						title="Kedi"
-						aria-label="Kedi"
-					></a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#suri"
-						title="Suri"
-						aria-label="Suri"
-					></a>
-				</li>
-			</ul>
+			<div class="track">
+				<div class="bird">
+					<img
+						src="./img/tavuk.svg"
+						width="128"
+						height="128"
+						alt=""
+					/>
+				</div>
+			</div>
 		</aside>
 
 		<main>
@@ -1014,30 +958,93 @@
 		<script>
 			{
 				const sideNav = document.querySelector('aside.side-nav')
-				const links = [...sideNav.querySelectorAll('a')]
-				const sections = document.querySelectorAll('section.content')
 
 				new IntersectionObserver(([entry]) => {
 					sideNav.classList.toggle('visible', !entry.isIntersecting)
 				}).observe(document.querySelector('body > nav'))
 
-				const highlight = () => {
-					let current = 'top'
-					sections.forEach(section => {
-						if (section.getBoundingClientRect().top <= window.innerHeight / 2)
-							current = section.id
-					})
-					links.forEach(link => {
-						const active = link.hash === `#${current}`
-						link.classList.toggle('active', active)
-						if (active) link.setAttribute('aria-current', 'location')
-						else link.removeAttribute('aria-current')
+				const update = () => {
+					const max = document.documentElement.scrollHeight - window.innerHeight
+					sideNav.style.setProperty(
+						'--p',
+						max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+					)
+				}
+
+				let queued = false
+				let idleTimer
+				let lastY = window.scrollY
+				const bird = sideNav.querySelector('.bird')
+				const track = sideNav.querySelector('.track')
+				let drag = null
+				const onScroll = () => {
+					const y = window.scrollY
+					if (y !== lastY) {
+						sideNav.classList.toggle('down', y > lastY)
+						sideNav.classList.toggle('up', y < lastY)
+						lastY = y
+					}
+					sideNav.classList.add('scrolling')
+					clearTimeout(idleTimer)
+					idleTimer = setTimeout(() => {
+						sideNav.classList.remove('scrolling')
+						if (!drag) sideNav.classList.remove('up', 'down')
+					}, 180)
+					if (queued) return
+					queued = true
+					requestAnimationFrame(() => {
+						queued = false
+						update()
 					})
 				}
 
-				window.addEventListener('scroll', highlight, { passive: true })
-				window.addEventListener('resize', highlight)
-				highlight()
+				window.addEventListener('scroll', onScroll, { passive: true })
+				window.addEventListener('resize', update)
+				window.addEventListener('load', update)
+				update()
+
+				bird.addEventListener('pointerdown', event => {
+					const max = document.documentElement.scrollHeight - window.innerHeight
+					const height = track.getBoundingClientRect().height
+					if (max <= 0 || height <= 0) return
+					event.preventDefault()
+					drag = {
+						id: event.pointerId,
+						y: event.clientY,
+						lastY: event.clientY,
+						scroll: window.scrollY,
+						ratio: max / height,
+					}
+					bird.setPointerCapture(event.pointerId)
+					sideNav.classList.add('dragging')
+				})
+
+				bird.addEventListener('pointermove', event => {
+					if (!drag || event.pointerId !== drag.id) return
+					if (event.clientY !== drag.lastY) {
+						sideNav.classList.toggle('down', event.clientY > drag.lastY)
+						sideNav.classList.toggle('up', event.clientY < drag.lastY)
+						drag.lastY = event.clientY
+					}
+					const max = document.documentElement.scrollHeight - window.innerHeight
+					const top = Math.min(
+						max,
+						Math.max(0, drag.scroll + (event.clientY - drag.y) * drag.ratio)
+					)
+					window.scrollTo({ top, behavior: 'instant' })
+					sideNav.style.setProperty('--p', max > 0 ? top / max : 0)
+				})
+
+				const endDrag = event => {
+					if (!drag || event.pointerId !== drag.id) return
+					if (bird.hasPointerCapture(drag.id))
+						bird.releasePointerCapture(drag.id)
+					drag = null
+					sideNav.classList.remove('dragging', 'up', 'down')
+				}
+
+				bird.addEventListener('pointerup', endDrag)
+				bird.addEventListener('pointercancel', endDrag)
 			}
 		</script>
 	</body>
