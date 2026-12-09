@@ -204,7 +204,7 @@ nav {
 		display: block;
 		width: 16px;
 		height: 16px;
-		opacity: 0.4;
+		opacity: 0.3;
 		border-radius: 50%;
 		background: var(--background-color);
 		border: 2px solid var(--em-color);
@@ -219,18 +219,19 @@ nav {
 }
 
 aside.side-nav {
+	--bird-size: 38px;
 	position: fixed;
 	top: calc(50% - var(--nav-height) / 2);
 	height: var(--nav-height);
+	width: var(--bird-size);
 	right: 0;
 	pointer-events: none;
 
 	.bird {
-		--bird-size: 38px;
 		position: absolute;
 		top: calc(var(--y, 0px) - var(--bird-size) / 2);
-		left: calc(var(--bird-size) * -1);
-		width: var(--bird-size);
+		right: 0;
+		width: 100%;
 		height: var(--bird-size);
 		transition:
 			top 180ms ease-out,
