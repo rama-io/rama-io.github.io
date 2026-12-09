@@ -2,7 +2,6 @@
 	const sideNav = document.querySelector('aside.side-nav')
 
 	const bird = sideNav.querySelector('.bird')
-	const track = sideNav.querySelector('.track')
 	const dots = [...document.querySelectorAll('nav a')]
 
 	const stops = () => {
@@ -10,7 +9,7 @@
 			0,
 			document.documentElement.scrollHeight - window.innerHeight
 		)
-		const trackTop = track.getBoundingClientRect().top
+		const trackTop = sideNav.getBoundingClientRect().top
 		return dots.map(dot => {
 			const id = dot.hash.slice(1)
 			const target = id === 'top' ? null : document.getElementById(id)
