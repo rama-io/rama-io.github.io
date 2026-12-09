@@ -245,7 +245,7 @@ aside.side-nav {
 
 	.bird {
 		position: absolute;
-		top: calc(var(--p, 0) * 100%);
+		top: var(--y, 0px);
 		left: -18px;
 		display: flex;
 		align-items: center;
