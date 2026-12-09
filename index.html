@@ -154,72 +154,7 @@
 
 		<aside class="texture"></aside>
 
-		<nav>
-			<ul class="nav-controls">
-				<li class="logo">Rama</li>
-				<li>
-					<a
-						target="_self"
-						href="#fikret"
-					>
-						Fikret
-					</a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#mako"
-					>
-						Mako
-					</a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#txori"
-					>
-						Txori
-					</a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#tui"
-					>
-						Tui
-					</a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#okapi"
-					>
-						Okapi
-					</a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#kedi"
-					>
-						Kedi
-					</a>
-				</li>
-				<li>
-					<a
-						target="_self"
-						href="#suri"
-					>
-						Suri
-					</a>
-				</li>
-			</ul>
-		</nav>
-
-		<aside
-			class="side-nav"
-			aria-hidden="true"
-		>
+		<aside class="side-nav">
 			<div class="track">
 				<div class="bird">
 					<img
@@ -231,6 +166,75 @@
 				</div>
 			</div>
 		</aside>
+
+		<nav>
+			<ul>
+				<li>
+					<a
+						target="_self"
+						href="#top"
+						title="Top"
+						aria-label="Top"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#fikret"
+						title="Fikret"
+						aria-label="Fikret"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#mako"
+						title="Mako"
+						aria-label="Mako"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#txori"
+						title="Txori"
+						aria-label="Txori"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#tui"
+						title="Tui"
+						aria-label="Tui"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#okapi"
+						title="Okapi"
+						aria-label="Okapi"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#kedi"
+						title="Kedi"
+						aria-label="Kedi"
+					></a>
+				</li>
+				<li>
+					<a
+						target="_self"
+						href="#suri"
+						title="Suri"
+						aria-label="Suri"
+					></a>
+				</li>
+			</ul>
+		</nav>
 
 		<main>
 			<header>
@@ -958,10 +962,6 @@
 		<script>
 			{
 				const sideNav = document.querySelector('aside.side-nav')
-
-				new IntersectionObserver(([entry]) => {
-					sideNav.classList.toggle('visible', !entry.isIntersecting)
-				}).observe(document.querySelector('body > nav'))
 
 				const update = () => {
 					const max = document.documentElement.scrollHeight - window.innerHeight
