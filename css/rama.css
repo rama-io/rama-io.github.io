@@ -56,14 +56,20 @@ img {
 h1 {
 	font-size: 12rem;
 	text-align: center;
-	margin: -18px 0;
+	line-height: 0.7;
+	margin: 0;
 }
 
 h2 {
 	font-size: 5rem;
 	text-align: center;
 	margin: 0;
+	line-height: 0.6;
 	color: var(--accent-color);
+}
+
+em {
+	color: var(--em-color);
 }
 
 .btn {
@@ -138,32 +144,47 @@ h2 {
 	svg {
 		width: 100%;
 		margin-bottom: -1px;
-		.clouds-1 {
-			fill: var(--background-color);
-		}
-		.clouds-2 {
-			fill: var(--background-color-2);
-		}
 	}
 
-	&.purple {
-		background-color: var(--background-color);
+	&.main {
 		svg {
-			scale: -1 1;
-		}
-		+ section {
-			background-color: var(--background-color-2);
-
-			h2 {
-				color: var(--accent-color-2);
+			> g > use {
+				fill: var(--background-color-2);
+			}
+			> use {
+				fill: var(--background-color);
 			}
 		}
 	}
 
-	&.white {
-		background-color: var(--background-color-2);
-		+ section {
+	&:not(.main) {
+		&:nth-of-type(even) {
 			background-color: var(--background-color);
+			svg {
+				scale: -1 1;
+				use {
+					fill: var(--background-color-2);
+				}
+			}
+			+ section {
+				background-color: var(--background-color-2);
+
+				h2 {
+					color: var(--accent-color-2);
+				}
+			}
+		}
+
+		&:nth-of-type(odd) {
+			background-color: var(--background-color-2);
+			svg {
+				use {
+					fill: var(--background-color);
+				}
+			}
+			+ section {
+				background-color: var(--background-color);
+			}
 		}
 	}
 }
@@ -332,10 +353,6 @@ section.intro {
 	padding: 5rem 1rem 0;
 	align-items: center;
 	margin: auto;
-
-	em {
-		color: var(--em-color);
-	}
 }
 
 section.content {
@@ -345,6 +362,18 @@ section.content {
 	justify-content: center;
 	padding: 2rem 0 3rem;
 	overflow: hidden;
+	gap: 1rem;
+	text-align: center;
+
+	h2 + p {
+		font-size: 1.25rem;
+	}
+
+	p.details {
+		max-width: 600px;
+		margin: auto;
+		padding-inline: 1rem;
+	}
 
 	.gallery {
 		display: flex;
